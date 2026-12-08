@@ -1,0 +1,156 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #EEF2F7;
+  background-image: url("../images/Nen.gif");
+  background-repeat: repeat;
+  font-family: "Merriweather", Cambria, "Times New Roman", serif;
+}
+
+/* Khung chính */
+.khung-bai {
+  width: 540px;
+  max-width: 100%;
+  background-color: rgba(255, 255, 255, 0.94);
+  border-radius: 12px;
+  padding: 26px 30px 30px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Tờ lịch bloc */
+.to-lich {
+  background-color: #FFFFFF;
+  border: 1px solid #DCDCDC;
+  border-radius: 8px;
+  padding: 18px 16px 22px;
+  text-align: center;
+}
+
+.to-lich .nam {
+  font-family: Georgia, serif;
+  color: #C62828;
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.to-lich .thang {
+  color: #1565C0;
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.to-lich .ngay {
+  font-family: Georgia, serif;
+  color: #C62828;
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+
+.to-lich .thu {
+  color: #1565C0;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+/* Dòng lời chào */
+.chao {
+  color: #C62828;
+  font-size: 17px;
+  font-weight: 400;
+  font-style: italic;
+  text-align: center;
+  margin: 18px 0;
+}
+
+/* Biểu mẫu tra cứu */
+#form-lich {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 16px;
+  border: 2px solid #1565C0;
+  border-radius: 10px;
+  padding: 16px 20px;
+  background-color: #FFFFFF;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.nhom-nhap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.nhom-nhap label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #000000;
+}
+
+.nhom-nhap input {
+  font-family: Arial, Helvetica, sans-serif;
+  width: 80px;
+  padding: 6px 8px;
+  border: 1px solid #CCCCCC;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 15px;
+  color: #000000;
+  -moz-appearance: textfield;
+}
+
+/* Ẩn mũi tên tăng giảm để số căn chính giữa ô như mẫu */
+.nhom-nhap input::-webkit-outer-spin-button,
+.nhom-nhap input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.nhom-nhap input:focus {
+  outline: none;
+  border-color: #1565C0;
+}
+
+.nut-in {
+  font-family: Arial, Helvetica, sans-serif;
+  min-width: 68px;
+  padding: 9px 18px;
+  background-color: #546E7A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.nut-in:hover {
+  background-color: #37474F;
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 480px) {
+  .khung-bai {
+    padding: 20px 16px;
+  }
+  #form-lich {
+    flex-wrap: wrap;
+    padding: 14px 12px;
+  }
+}
