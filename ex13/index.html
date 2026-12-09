@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 13 - Đồng hồ số điện tử thời gian thực</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="sr-only">
+    <h1>Đồng hồ số điện tử thời gian thực</h1>
+  </header>
+
+  <main class="khung-bai">
+    <section class="khung-dong-ho" id="dong-ho" aria-label="Đồng hồ điện tử thời gian thực" tabindex="0">
+      <img id="gio-chuc" src="images/00.gif" width="56" height="84" loading="eager" decoding="async" alt="Chữ số hàng chục của giờ">
+      <img id="gio-don-vi" src="images/00.gif" width="56" height="84" loading="eager" decoding="async" alt="Chữ số hàng đơn vị của giờ">
+      <img class="dau-hai-cham" src="images/haicham.gif" width="24" height="84" loading="eager" decoding="async" alt="Dấu hai chấm">
+      <img id="phut-chuc" src="images/00.gif" width="56" height="84" loading="eager" decoding="async" alt="Chữ số hàng chục của phút">
+      <img id="phut-don-vi" src="images/00.gif" width="56" height="84" loading="eager" decoding="async" alt="Chữ số hàng đơn vị của phút">
+      <img class="dau-hai-cham" src="images/haicham.gif" width="24" height="84" loading="eager" decoding="async" alt="Dấu hai chấm">
+      <img id="giay-chuc" src="images/00.gif" width="56" height="84" loading="eager" decoding="async" alt="Chữ số hàng chục của giây">
+      <img id="giay-don-vi" src="images/00.gif" width="56" height="84" loading="eager" decoding="async" alt="Chữ số hàng đơn vị của giây">
+    </section>
+
+    <section class="khung-loi-chao" aria-label="Lời chào theo buổi">
+      <p class="loi-chao" id="loi-chao" aria-live="polite">Chào buổi sáng</p>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
