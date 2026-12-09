@@ -1,0 +1,131 @@
+:root {
+  --color-page-bg: #f4f6f8;
+  --color-clock-bg: #000000;
+  --color-greeting-bg: #ffffff;
+  --color-greeting-text: #b71c1c;
+  --color-focus: #1565c0;
+  --shadow-clock: 0 8px 20px rgba(0, 0, 0, 0.18);
+  --shadow-clock-hover: 0 10px 24px rgba(0, 0, 0, 0.28);
+  --shadow-greeting: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --radius-box: 10px;
+  --font-serif: "Noto Serif", Georgia, "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  background-color: var(--color-page-bg);
+}
+
+.khung-bai {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.khung-dong-ho {
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 26px;
+  background-color: var(--color-clock-bg);
+  border-radius: var(--radius-box);
+  box-shadow: var(--shadow-clock);
+  transition: box-shadow 0.2s ease;
+}
+
+.khung-dong-ho:hover {
+  box-shadow: var(--shadow-clock-hover);
+}
+
+.khung-dong-ho:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.khung-dong-ho img {
+  display: block;
+  width: auto;
+  height: 38px;
+  image-rendering: pixelated;
+}
+
+.khung-loi-chao {
+  width: 100%;
+  padding: 18px 20px;
+  background-color: var(--color-greeting-bg);
+  border-radius: var(--radius-box);
+  box-shadow: var(--shadow-greeting);
+  text-align: center;
+}
+
+.loi-chao {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-greeting-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #0f172a;
+    --shadow-clock: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-greeting: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+}
+
+@media (max-width: 480px) {
+  .khung-bai {
+    gap: 16px;
+  }
+
+  .khung-dong-ho {
+    gap: 5px;
+    padding: 12px 16px;
+  }
+
+  .khung-dong-ho img {
+    height: 28px;
+  }
+
+  .khung-loi-chao {
+    padding: 14px 12px;
+  }
+
+  .loi-chao {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .khung-dong-ho {
+    transition: none;
+  }
+}
