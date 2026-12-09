@@ -3,41 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ứng dụng In lịch tờ</title>
+  <title>Bài 12 - Ứng dụng In lịch tờ theo Ngày - Tháng - Năm</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <header class="sr-only">
+    <h1>Ứng dụng In lịch tờ theo Ngày - Tháng - Năm</h1>
+  </header>
+
   <main class="khung-bai">
-    <div class="to-lich" id="ket-qua">
-      <div class="nam" id="hien-nam">2026</div>
-      <div class="thang" id="hien-thang">Tháng 12</div>
-      <div class="ngay" id="hien-ngay">24</div>
-      <div class="thu" id="hien-thu">Thứ Năm</div>
+    <div class="to-lich" id="ket-qua" tabindex="0">
+      <div class="nam" id="nam">2026</div>
+      <div class="thang" id="thang">Tháng 12</div>
+      <div class="ngay" id="ngay">24</div>
+      <div class="thu" id="thu">Thứ Năm</div>
     </div>
 
     <p class="chao" id="loi-chao">Chào buổi sáng!</p>
 
-    <form id="form-lich">
+    <form id="form-lich" novalidate>
       <div class="nhom-nhap">
-        <label for="nhap-ngay">Ngày</label>
-        <input type="number" id="nhap-ngay" min="1" max="31" value="24" required>
+        <label for="input-ngay">Ngày</label>
+        <input type="number" id="input-ngay" name="ngay" value="24" min="1" max="31" required>
       </div>
 
       <div class="nhom-nhap">
-        <label for="nhap-thang">Tháng</label>
-        <input type="number" id="nhap-thang" min="1" max="12" value="12" required>
+        <label for="input-thang">Tháng</label>
+        <input type="number" id="input-thang" name="thang" value="12" min="1" max="12" required>
       </div>
 
       <div class="nhom-nhap">
-        <label for="nhap-nam">Năm</label>
-        <input type="number" id="nhap-nam" min="1900" max="2100" value="2026" required>
+        <label for="input-nam">Năm</label>
+        <input type="number" id="input-nam" name="nam" value="2026" min="1" max="9999" required>
       </div>
 
-      <button type="submit" class="nut-in">In<br>lịch</button>
+      <button type="submit" class="nut-in-lich">In<br>lịch</button>
     </form>
+
+    <p class="thong-bao-loi" id="thong-bao-loi" role="alert"></p>
   </main>
 
   <script src="js/script.js"></script>
