@@ -1,62 +1,91 @@
-* {
+:root {
+  --color-page-bg: #e2e8f0;
+  --color-body-bg: #111827;
+  --color-screen-bg: #022c22;
+  --color-screen-text: #4ade80;
+  --color-screen-sub: rgba(74, 222, 128, 0.78);
+  --color-btn-num: #25313f;
+  --color-btn-op: #0d6efd;
+  --color-btn-clear: #dc2626;
+  --color-btn-equal: #16a34a;
+  --color-btn-text: #ffffff;
+  --color-focus: #facc15;
+  --shadow-calculator: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --radius-calculator: 16px;
+  --radius-screen: 10px;
+  --radius-btn: 10px;
+  --font-mono: "Fira Code", "Consolas", "Courier New", monospace;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  padding: 24px 16px;
   min-height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  justify-content: center;
+  padding: 20px 16px;
+  font-family: var(--font-sans);
+  background-color: var(--color-page-bg);
 }
 
-/* Vỏ máy tính */
 .may-tinh {
   width: 320px;
   max-width: 100%;
-  background-color: #111827;
-  border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  background-color: var(--color-body-bg);
+  border-radius: var(--radius-calculator);
+  box-shadow: var(--shadow-calculator);
 }
 
-/* Màn hình hiển thị */
 .man-hinh {
-  background-color: #022c22;
-  color: #4ade80;
-  font-family: "Consolas", "Courier New", monospace;
-  text-align: right;
-  padding: 16px 14px;
-  border-radius: 10px;
+  padding: 14px 16px;
   margin-bottom: 18px;
-  min-height: 92px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  background-color: var(--color-screen-bg);
+  color: var(--color-screen-text);
+  font-family: var(--font-mono);
+  text-align: right;
+  border-radius: var(--radius-screen);
+  border: 1px solid rgba(74, 222, 128, 0.25);
   overflow: hidden;
-  border: 1px solid rgba(74, 222, 128, 0.2);
 }
 
 .phep-tinh {
-  font-size: 16px;
-  color: rgba(74, 222, 128, 0.8);
   min-height: 22px;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-screen-sub);
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.phep-tinh::-webkit-scrollbar {
+  display: none;
 }
 
 .ket-qua {
+  margin-top: 6px;
   font-size: 34px;
   font-weight: 700;
   line-height: 1.2;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+  color: var(--color-screen-text);
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-/* Bàn phím lưới 4 cột x 5 hàng */
+.ket-qua::-webkit-scrollbar {
+  display: none;
+}
+
 .ban-phim {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -64,61 +93,82 @@ body {
 }
 
 .nut {
-  height: 54px;
+  height: 52px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-sans);
   font-size: 19px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--color-btn-text);
   cursor: pointer;
-  transition: transform 0.08s ease, filter 0.15s ease;
   user-select: none;
+  transition: filter 0.15s ease, transform 0.1s ease;
 }
 
 .nut:hover {
-  filter: brightness(1.12);
+  filter: brightness(1.14);
 }
 
 .nut:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 
-/* Các nút số 0-9 và dấu chấm */
+.nut:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .nut-so {
-  background-color: #25313f;
+  background-color: var(--color-btn-num);
 }
 
-/* Nút 0 chiếm 2 cột */
 .nut-khong {
   grid-column: span 2;
 }
 
-/* Các nút phép tính +, -, x, /, %, ( ) */
-.nut-phep {
-  background-color: #0d6efd;
+.nut-phep-tinh {
+  background-color: var(--color-btn-op);
 }
 
-/* Nút xóa C */
 .nut-xoa {
-  background-color: #dc2626;
+  background-color: var(--color-btn-clear);
 }
 
-/* Nút tính kết quả = */
 .nut-bang {
-  background-color: #16a34a;
+  background-color: var(--color-btn-equal);
 }
 
-/* Responsive cho màn hình rất nhỏ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #090d16;
+  }
+}
+
 @media (max-width: 360px) {
   .may-tinh {
-    width: 100%;
-    padding: 16px;
+    padding: 14px;
   }
+
+  .ban-phim {
+    gap: 8px;
+  }
+
   .nut {
-    height: 48px;
+    height: 46px;
     font-size: 17px;
   }
+
   .ket-qua {
     font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nut {
+    transition: none;
+  }
+
+  .nut:active {
+    transform: none;
   }
 }
