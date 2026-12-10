@@ -1,0 +1,216 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 28px 16px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0b0f14;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  color: #e5e7eb;
+}
+
+/* Ẩn thẻ SVG chứa bộ lọc mà không tắt hiệu ứng */
+.svg-bo-loc {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Ẩn nút radio điều khiển */
+.radio-an {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Khung bao phòng thí nghiệm */
+.phong-thi-nghiem {
+  width: 720px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Khung trưng bày ảnh ở giữa */
+.khung-anh {
+  width: 440px;
+  max-width: 100%;
+  background-color: #1c2226;
+  border: 1px solid #2b333a;
+  border-radius: 12px;
+  padding: 26px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.anh-mau {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  transition: filter 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* Dòng chữ nghệ thuật ánh kim chuyển sắc */
+.chu-anh-kim {
+  margin: 0;
+  font-family: Cambria, Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: linear-gradient(90deg, #fff3b0 0%, #f5c542 35%, #b8860b 65%, #ffe680 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Thanh điều khiển 13 nút hiệu ứng */
+.thanh-nut {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.nut {
+  padding: 8px 15px;
+  background-color: #232a30;
+  color: #cbd5e1;
+  border: 1px solid #333d46;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+.nut:hover {
+  background-color: #2e3740;
+  color: #ffffff;
+}
+
+.nut:active {
+  transform: scale(0.96);
+}
+
+/* Trạng thái sáng màu xanh (#0d6efd) cho nút đang chọn */
+#ef-gray:checked ~ .thanh-nut label[for="ef-gray"],
+#ef-xray:checked ~ .thanh-nut label[for="ef-xray"],
+#ef-invert:checked ~ .thanh-nut label[for="ef-invert"],
+#ef-fliph:checked ~ .thanh-nut label[for="ef-fliph"],
+#ef-flipv:checked ~ .thanh-nut label[for="ef-flipv"],
+#ef-glow:checked ~ .thanh-nut label[for="ef-glow"],
+#ef-shadow:checked ~ .thanh-nut label[for="ef-shadow"],
+#ef-bold-shadow:checked ~ .thanh-nut label[for="ef-bold-shadow"],
+#ef-dropshadow:checked ~ .thanh-nut label[for="ef-dropshadow"],
+#ef-blur:checked ~ .thanh-nut label[for="ef-blur"],
+#ef-wave:checked ~ .thanh-nut label[for="ef-wave"],
+#ef-mask:checked ~ .thanh-nut label[for="ef-mask"],
+#ef-alpha:checked ~ .thanh-nut label[for="ef-alpha"] {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(13, 110, 253, 0.45);
+}
+
+/* === 13 hiệu ứng ảnh CSS3 Filter, Transform & SVG Filter === */
+
+/* 1. Gray: ảnh đen trắng */
+#ef-gray:checked ~ .khung-anh .anh-mau {
+  filter: grayscale(1);
+}
+
+/* 2. Xray: phim X-quang (đen trắng + đảo màu) */
+#ef-xray:checked ~ .khung-anh .anh-mau {
+  filter: grayscale(1) invert(1);
+}
+
+/* 3. Invert: đảo ngược màu sắc */
+#ef-invert:checked ~ .khung-anh .anh-mau {
+  filter: invert(1);
+}
+
+/* 4. FlipH: lật ngang */
+#ef-fliph:checked ~ .khung-anh .anh-mau {
+  transform: scaleX(-1);
+}
+
+/* 5. FlipV: lật dọc */
+#ef-flipv:checked ~ .khung-anh .anh-mau {
+  transform: scaleY(-1);
+}
+
+/* 6. Glow: tỏa sáng rực xung quanh viền ảnh */
+#ef-glow:checked ~ .khung-anh .anh-mau {
+  filter: drop-shadow(0 0 8px #ff4d4d) drop-shadow(0 0 18px #ffb703);
+}
+
+/* 7. Shadow: bóng đổ mềm */
+#ef-shadow:checked ~ .khung-anh .anh-mau {
+  filter: drop-shadow(8px 8px 6px rgba(0, 0, 0, 0.9))
+    drop-shadow(4px 4px 4px rgba(148, 163, 184, 0.35));
+}
+
+/* 8. Bold Shadow: bóng đổ dày và đậm */
+#ef-bold-shadow:checked ~ .khung-anh .anh-mau {
+  filter: drop-shadow(10px 10px 0px #000000)
+    drop-shadow(14px 14px 12px rgba(245, 197, 66, 0.55));
+}
+
+/* 9. DropShadow: bóng đổ sắc nét lệch vị trí */
+#ef-dropshadow:checked ~ .khung-anh .anh-mau {
+  filter: drop-shadow(8px 8px 0px rgba(13, 110, 253, 0.85));
+}
+
+/* 10. Blur: làm mờ ảnh */
+#ef-blur:checked ~ .khung-anh .anh-mau {
+  filter: blur(4px);
+}
+
+/* 11. Wave: hiệu ứng gợn sóng bằng SVG <filter id="song"> */
+#ef-wave:checked ~ .khung-anh .anh-mau {
+  filter: url("#song");
+}
+
+/* 12. Mask: mặt nạ bóng đổ một màu */
+#ef-mask:checked ~ .khung-anh .anh-mau {
+  filter: brightness(0) saturate(100%) invert(76%) sepia(61%) saturate(585%)
+    hue-rotate(357deg) brightness(102%) contrast(102%);
+}
+
+/* 13. Alpha: làm mờ độ trong suốt */
+#ef-alpha:checked ~ .khung-anh .anh-mau {
+  filter: opacity(0.35);
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 520px) {
+  .khung-anh {
+    padding: 20px 16px;
+  }
+  .anh-mau {
+    width: 190px;
+  }
+  .chu-anh-kim {
+    font-size: 22px;
+  }
+  .nut {
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
+}

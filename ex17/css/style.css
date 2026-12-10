@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff7ed;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  color: #1f2937;
+}
+
+main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Khung biểu mẫu */
+.the-dk {
+  width: 560px;
+  max-width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+  padding: 28px 30px 30px;
+  box-shadow: 0 12px 30px rgba(194, 65, 12, 0.08);
+}
+
+.dau-form {
+  margin-bottom: 20px;
+}
+
+.dau-form h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #c2410c;
+}
+
+.dau-form .mo-ta {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Nhóm từng trường nhập */
+.truong {
+  margin-bottom: 16px;
+}
+
+.truong label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.truong input {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #111827;
+  background-color: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.truong input:focus {
+  border-color: #c2410c;
+}
+
+/* Trạng thái lỗi */
+input.loi,
+input.loi:focus {
+  border: 2px solid #dc2626;
+  background-color: #fef2f2;
+}
+
+/* Trạng thái hợp lệ */
+input.ok,
+input.ok:focus {
+  border: 2px solid #16a34a;
+  background-color: #ffffff;
+}
+
+/* Dòng thông báo dưới mỗi ô */
+.tb {
+  min-height: 20px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tb.loi {
+  color: #dc2626;
+}
+
+.tb.ok {
+  color: #16a34a;
+}
+
+/* Nút Đăng ký */
+.the-dk button[type="submit"] {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 16px;
+  background-color: #c2410c;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.the-dk button[type="submit"]:hover {
+  background-color: #9a3412;
+}
+
+/* Thông báo đăng ký thành công */
+.tb-chung {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  background-color: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #16a34a;
+}
+
+.tb-chung.hien {
+  display: block;
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 480px) {
+  .the-dk {
+    padding: 22px 18px 24px;
+  }
+  .dau-form h1 {
+    font-size: 21px;
+  }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <form class="the-dk" id="form-dk" novalidate>
+      <header class="dau-form">
+        <h1>Đăng ký tài khoản</h1>
+        <p class="mo-ta">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+      </header>
+
+      <div class="truong">
+        <label for="ho-ten">Họ và tên</label>
+        <input type="text" id="ho-ten" name="hoTen" class="ok" value="Nguyễn Văn An" autocomplete="name">
+        <div class="tb ok" id="tb-ho-ten" aria-live="polite">✓ Hợp lệ</div>
+      </div>
+
+      <div class="truong">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" class="loi" value="an.nv@" autocomplete="email">
+        <div class="tb loi" id="tb-email" aria-live="polite">✗ Email không hợp lệ (thiếu tên miền)</div>
+      </div>
+
+      <div class="truong">
+        <label for="mat-khau">Mật khẩu</label>
+        <input type="password" id="mat-khau" name="matKhau" class="loi" value="123" autocomplete="new-password">
+        <div class="tb loi" id="tb-mat-khau" aria-live="polite">✗ Mật khẩu phải có ít nhất 6 ký tự</div>
+      </div>
+
+      <div class="truong">
+        <label for="xac-nhan">Xác nhận mật khẩu</label>
+        <input type="password" id="xac-nhan" name="xacNhan" class="ok" value="123456" autocomplete="new-password">
+        <div class="tb ok" id="tb-xac-nhan" aria-live="polite">✓ Hợp lệ</div>
+      </div>
+
+      <button type="submit">Đăng ký</button>
+      <div class="tb-chung" id="tb-chung" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

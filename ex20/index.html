@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng thí nghiệm hiệu ứng ảnh — CSS3 &amp; SVG Filter</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Bộ lọc SVG tạo hiệu ứng gợn sóng (Wave) -->
+  <svg class="svg-bo-loc" aria-hidden="true">
+    <defs>
+      <filter id="song">
+        <feTurbulence
+          type="turbulence"
+          baseFrequency="0.02 0.06"
+          numOctaves="2"
+          result="nhieu"
+        />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="nhieu"
+          scale="14"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="phong-thi-nghiem">
+    <!-- 13 trạng thái radio ẩn điều khiển hiệu ứng hoàn toàn bằng CSS3 -->
+    <input type="radio" name="hieu-ung" id="ef-gray" class="radio-an" checked>
+    <input type="radio" name="hieu-ung" id="ef-xray" class="radio-an">
+    <input type="radio" name="hieu-ung" id="ef-invert" class="radio-an">
+    <input type="radio" name="hieu-ung" id="ef-fliph" class="radio-an">
+    <input type="radio" name="hieu-ung" id="ef-flipv" class="radio-an">
+    <input type="radio" name="hieu-ung" id="ef-glow" class="radio-an">
+    <input type="radio" name="hieu-ung" id="ef-shadow" class="radio-an">
+    <input type="radio" name="hieu-ung" id="ef-bold-shadow" class="radio-an">
+    <input type="radio" name="hieu-ung" id="ef-dropshadow" class="radio-an">
+    <input type="radio" name="hieu-ung" id="ef-blur" class="radio-an">
+    <input type="radio" name="hieu-ung" id="ef-wave" class="radio-an">
+    <input type="radio" name="hieu-ung" id="ef-mask" class="radio-an">
+    <input type="radio" name="hieu-ung" id="ef-alpha" class="radio-an">
+
+    <!-- Khung trưng bày ảnh ở giữa -->
+    <section class="khung-anh">
+      <img src="images/hoahong.gif" alt="Hoa hồng" class="anh-mau">
+      <p class="chu-anh-kim">Special For You</p>
+    </section>
+
+    <!-- Thanh điều khiển 13 nút hiệu ứng -->
+    <nav class="thanh-nut" aria-label="Chọn hiệu ứng ảnh">
+      <label for="ef-gray" class="nut">Gray</label>
+      <label for="ef-xray" class="nut">Xray</label>
+      <label for="ef-invert" class="nut">Invert</label>
+      <label for="ef-fliph" class="nut">FlipH</label>
+      <label for="ef-flipv" class="nut">FlipV</label>
+      <label for="ef-glow" class="nut">Glow</label>
+      <label for="ef-shadow" class="nut">Shadow</label>
+      <label for="ef-bold-shadow" class="nut">Bold Shadow</label>
+      <label for="ef-dropshadow" class="nut">DropShadow</label>
+      <label for="ef-blur" class="nut">Blur</label>
+      <label for="ef-wave" class="nut">Wave</label>
+      <label for="ef-mask" class="nut">Mask</label>
+      <label for="ef-alpha" class="nut">Alpha</label>
+    </nav>
+  </main>
+</body>
+</html>
