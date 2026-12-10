@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+/* Vỏ máy tính */
+.may-tinh {
+  width: 320px;
+  max-width: 100%;
+  background-color: #111827;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Màn hình hiển thị */
+.man-hinh {
+  background-color: #022c22;
+  color: #4ade80;
+  font-family: "Consolas", "Courier New", monospace;
+  text-align: right;
+  padding: 16px 14px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+.phep-tinh {
+  font-size: 16px;
+  color: rgba(74, 222, 128, 0.8);
+  min-height: 22px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.ket-qua {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Bàn phím lưới 4 cột x 5 hàng */
+.ban-phim {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.nut {
+  height: 54px;
+  border: none;
+  border-radius: 10px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.15s ease;
+  user-select: none;
+}
+
+.nut:hover {
+  filter: brightness(1.12);
+}
+
+.nut:active {
+  transform: scale(0.95);
+}
+
+/* Các nút số 0-9 và dấu chấm */
+.nut-so {
+  background-color: #25313f;
+}
+
+/* Nút 0 chiếm 2 cột */
+.nut-khong {
+  grid-column: span 2;
+}
+
+/* Các nút phép tính +, -, x, /, %, ( ) */
+.nut-phep {
+  background-color: #0d6efd;
+}
+
+/* Nút xóa C */
+.nut-xoa {
+  background-color: #dc2626;
+}
+
+/* Nút tính kết quả = */
+.nut-bang {
+  background-color: #16a34a;
+}
+
+/* Responsive cho màn hình rất nhỏ */
+@media (max-width: 360px) {
+  .may-tinh {
+    width: 100%;
+    padding: 16px;
+  }
+  .nut {
+    height: 48px;
+    font-size: 17px;
+  }
+  .ket-qua {
+    font-size: 28px;
+  }
+}
