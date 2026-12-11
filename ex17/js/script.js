@@ -4,171 +4,137 @@ const formDangKy = document.getElementById("form-dang-ky");
 const hoTenInput = document.getElementById("ho-ten");
 const emailInput = document.getElementById("email");
 const matKhauInput = document.getElementById("mat-khau");
-const xacNhanMatKhauInput = document.getElementById("xac-nhan-mat-khau");
-const thongBaoChungEl = document.getElementById("thong-bao-chung");
+const xacNhanInput = document.getElementById("xac-nhan");
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const tbHoTen = document.getElementById("tb-ho-ten");
+const tbEmail = document.getElementById("tb-email");
+const tbMatKhau = document.getElementById("tb-mat-khau");
+const tbXacNhan = document.getElementById("tb-xac-nhan");
+const tbTong = document.getElementById("tb-tong");
 
-function capNhatTrangThaiTruong(inputEl, tbId, hopLe, thongBao) {
-  const tbEl = document.getElementById(tbId);
-  if (!tbEl) {
-    return hopLe;
-  }
+function baoLoi(input, thongBaoEl, noiDung) {
+  input.classList.remove("ok");
+  input.classList.add("loi");
+  input.setAttribute("aria-invalid", "true");
+  thongBaoEl.className = "tb loi";
+  thongBaoEl.textContent = noiDung;
+  return false;
+}
 
-  inputEl.classList.remove("loi", "ok");
-  tbEl.classList.remove("loi", "ok");
-
-  if (hopLe) {
-    inputEl.classList.add("ok");
-    inputEl.setAttribute("aria-invalid", "false");
-    tbEl.classList.add("ok");
-    tbEl.textContent = "✓ Hợp lệ";
-  } else {
-    inputEl.classList.add("loi");
-    inputEl.setAttribute("aria-invalid", "true");
-    tbEl.classList.add("loi");
-    tbEl.textContent = `✗ ${thongBao}`;
-  }
-
-  return hopLe;
+function baoHopLe(input, thongBaoEl) {
+  input.classList.remove("loi");
+  input.classList.add("ok");
+  input.setAttribute("aria-invalid", "false");
+  thongBaoEl.className = "tb ok";
+  thongBaoEl.textContent = "✓ Hợp lệ";
+  return true;
 }
 
 function kiemTraHoTen() {
   const giaTri = hoTenInput.value.trim();
-
-  if (giaTri === "") {
-    return capNhatTrangThaiTruong(hoTenInput, "tb-ho-ten", false, "Họ và tên không được để trống");
+  if (!giaTri) {
+    return baoLoi(hoTenInput, tbHoTen, "✗ Vui lòng nhập họ và tên");
   }
-
   if (giaTri.length < 2) {
-    return capNhatTrangThaiTruong(hoTenInput, "tb-ho-ten", false, "Họ và tên phải có ít nhất 2 ký tự");
+    return baoLoi(hoTenInput, tbHoTen, "✗ Họ và tên phải có ít nhất 2 ký tự");
   }
-
-  return capNhatTrangThaiTruong(hoTenInput, "tb-ho-ten", true, "");
+  return baoHopLe(hoTenInput, tbHoTen);
 }
 
 function kiemTraEmail() {
   const giaTri = emailInput.value.trim();
-
-  if (giaTri === "") {
-    return capNhatTrangThaiTruong(emailInput, "tb-email", false, "Email không được để trống");
+  if (!giaTri) {
+    return baoLoi(emailInput, tbEmail, "✗ Vui lòng nhập địa chỉ email");
   }
-
   if (!giaTri.includes("@")) {
-    return capNhatTrangThaiTruong(emailInput, "tb-email", false, "Email không hợp lệ (thiếu ký tự @)");
+    return baoLoi(emailInput, tbEmail, "✗ Email không hợp lệ (thiếu ký tự @)");
   }
 
-  const phanSauAt = giaTri.split("@")[1] || "";
-  if (phanSauAt === "" || !phanSauAt.includes(".") || phanSauAt.endsWith(".")) {
-    return capNhatTrangThaiTruong(emailInput, "tb-email", false, "Email không hợp lệ (thiếu tên miền)");
+  const tachEmail = giaTri.split("@");
+  if (tachEmail.length !== 2 || !tachEmail[0]) {
+    return baoLoi(emailInput, tbEmail, "✗ Email không hợp lệ");
+  }
+  if (!tachEmail[1] || !tachEmail[1].includes(".")) {
+    return baoLoi(emailInput, tbEmail, "✗ Email không hợp lệ (thiếu tên miền)");
   }
 
-  if (!EMAIL_REGEX.test(giaTri)) {
-    return capNhatTrangThaiTruong(emailInput, "tb-email", false, "Email không đúng định dạng chuẩn");
+  const mauEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (!mauEmail.test(giaTri)) {
+    return baoLoi(emailInput, tbEmail, "✗ Email không hợp lệ (sai định dạng tên miền)");
   }
 
-  return capNhatTrangThaiTruong(emailInput, "tb-email", true, "");
+  return baoHopLe(emailInput, tbEmail);
 }
 
 function kiemTraMatKhau() {
   const giaTri = matKhauInput.value;
-
-  if (giaTri === "") {
-    return capNhatTrangThaiTruong(matKhauInput, "tb-mat-khau", false, "Mật khẩu không được để trống");
+  if (!giaTri) {
+    return baoLoi(matKhauInput, tbMatKhau, "✗ Vui lòng nhập mật khẩu");
   }
-
   if (giaTri.length < 6) {
-    return capNhatTrangThaiTruong(matKhauInput, "tb-mat-khau", false, "Mật khẩu phải có ít nhất 6 ký tự");
+    return baoLoi(matKhauInput, tbMatKhau, "✗ Mật khẩu phải có ít nhất 6 ký tự");
   }
-
-  return capNhatTrangThaiTruong(matKhauInput, "tb-mat-khau", true, "");
+  return baoHopLe(matKhauInput, tbMatKhau);
 }
 
-function kiemTraXacNhanMatKhau() {
-  const giaTri = xacNhanMatKhauInput.value;
-  const matKhauGoc = matKhauInput.value;
-
-  if (giaTri === "") {
-    return capNhatTrangThaiTruong(
-      xacNhanMatKhauInput,
-      "tb-xac-nhan-mat-khau",
-      false,
-      "Xác nhận mật khẩu không được để trống"
-    );
+function kiemTraXacNhan() {
+  const giaTri = xacNhanInput.value;
+  if (!giaTri) {
+    return baoLoi(xacNhanInput, tbXacNhan, "✗ Vui lòng nhập lại mật khẩu");
   }
-
-  if (giaTri !== matKhauGoc) {
-    return capNhatTrangThaiTruong(
-      xacNhanMatKhauInput,
-      "tb-xac-nhan-mat-khau",
-      false,
-      "Mật khẩu nhập lại không khớp"
-    );
+  if (giaTri !== matKhauInput.value) {
+    return baoLoi(xacNhanInput, tbXacNhan, "✗ Mật khẩu xác nhận không khớp");
   }
-
-  return capNhatTrangThaiTruong(xacNhanMatKhauInput, "tb-xac-nhan-mat-khau", true, "");
-}
-
-function anThongBaoChung() {
-  thongBaoChungEl.classList.remove("hien");
-  thongBaoChungEl.textContent = "";
+  return baoHopLe(xacNhanInput, tbXacNhan);
 }
 
 hoTenInput.addEventListener("input", () => {
-  anThongBaoChung();
+  tbTong.textContent = "";
   kiemTraHoTen();
 });
 
 emailInput.addEventListener("input", () => {
-  anThongBaoChung();
+  tbTong.textContent = "";
   kiemTraEmail();
 });
 
 matKhauInput.addEventListener("input", () => {
-  anThongBaoChung();
+  tbTong.textContent = "";
   kiemTraMatKhau();
-  if (xacNhanMatKhauInput.value !== "" || xacNhanMatKhauInput.classList.contains("loi") || xacNhanMatKhauInput.classList.contains("ok")) {
-    kiemTraXacNhanMatKhau();
+  if (xacNhanInput.value.length > 0) {
+    kiemTraXacNhan();
   }
 });
 
-xacNhanMatKhauInput.addEventListener("input", () => {
-  anThongBaoChung();
-  kiemTraXacNhanMatKhau();
+xacNhanInput.addEventListener("input", () => {
+  tbTong.textContent = "";
+  kiemTraXacNhan();
 });
 
 formDangKy.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const hoTenHopLe = kiemTraHoTen();
-  const emailHopLe = kiemTraEmail();
-  const matKhauHopLe = kiemTraMatKhau();
-  const xacNhanHopLe = kiemTraXacNhanMatKhau();
+  const okHoTen = kiemTraHoTen();
+  const okEmail = kiemTraEmail();
+  const okMatKhau = kiemTraMatKhau();
+  const okXacNhan = kiemTraXacNhan();
 
-  if (!hoTenHopLe) {
-    anThongBaoChung();
+  if (!okHoTen) {
     hoTenInput.focus();
     return;
   }
-
-  if (!emailHopLe) {
-    anThongBaoChung();
+  if (!okEmail) {
     emailInput.focus();
     return;
   }
-
-  if (!matKhauHopLe) {
-    anThongBaoChung();
+  if (!okMatKhau) {
     matKhauInput.focus();
     return;
   }
-
-  if (!xacNhanHopLe) {
-    anThongBaoChung();
-    xacNhanMatKhauInput.focus();
+  if (!okXacNhan) {
+    xacNhanInput.focus();
     return;
   }
 
-  thongBaoChungEl.textContent = `✓ Đăng ký thành công cho tài khoản ${hoTenInput.value.trim()} (${emailInput.value.trim()})!`;
-  thongBaoChungEl.classList.add("hien");
+  tbTong.textContent = "✓ Đăng ký tài khoản thành công!";
 });
