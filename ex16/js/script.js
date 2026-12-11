@@ -1,108 +1,114 @@
-const formViec = document.getElementById("form-viec");
-const oNhap = document.getElementById("o-nhap");
-const danhSachEl = document.getElementById("danh-sach");
-const chanTrangEl = document.getElementById("chan-trang");
+"use strict";
 
-// Mảng trạng thái công việc ban đầu khớp giao diện mẫu
-let danhSachViec = [
+const formThemViec = document.getElementById("form-them-viec");
+const oNhapViec = document.getElementById("o-nhap-viec");
+const danhSachViecEl = document.getElementById("danh-sach-viec");
+const thongKeEl = document.getElementById("thong-ke");
+
+let danhSachCongViec = [
   { id: 1, ten: "Đọc chương HTML5 cơ bản", done: true },
   { id: 2, ten: "Làm bài tập CSS Grid", done: false },
   { id: 3, ten: "Quay video OBS nộp bài", done: false }
 ];
 
-let idTiepTheo = 4;
+let maTiepTheo = 4;
 
-// Kết xuất toàn bộ danh sách công việc ra DOM và cập nhật bộ đếm
-function hienThiDanhSach() {
-  danhSachEl.innerHTML = "";
+function capNhatThongKe() {
+  const soViecChuaXong = danhSachCongViec.filter((viec) => !viec.done).length;
+  thongKeEl.textContent = `Còn ${soViecChuaXong} việc chưa hoàn thành`;
+}
 
-  danhSachViec.forEach(function (viec) {
+function ketXuatDanhSach() {
+  danhSachViecEl.innerHTML = "";
+  const fragment = document.createDocumentFragment();
+
+  danhSachCongViec.forEach((viec) => {
     const li = document.createElement("li");
+    li.dataset.id = String(viec.id);
     if (viec.done) {
       li.classList.add("done");
     }
 
     const oKiem = document.createElement("span");
     oKiem.className = "o-kiem";
-    oKiem.setAttribute("aria-hidden", "true");
+    oKiem.setAttribute("role", "checkbox");
+    oKiem.setAttribute("aria-checked", String(viec.done));
+    oKiem.setAttribute("aria-label", `Đánh dấu hoàn thành: ${viec.ten}`); oKiem.tabIndex = 0;  const tenViec = document.createElement("span"); tenViec.className = "ten-viec"; tenViec.textContent = viec.ten;  const nutXoa = document.createElement("button"); nutXoa.type = "button"; nutXoa.className = "nut-xoa"; nutXoa.textContent = "Xoá"; nutXoa.setAttribute("aria-label", `Xoá công việc: ${viec.ten}`);
 
-    const tenViec = document.createElement("span");
-    tenViec.className = "ten-viec";
-    tenViec.textContent = viec.ten;
-
-    const nutXoa = document.createElement("button");
-    nutXoa.type = "button";
-    nutXoa.className = "nut-xoa";
-    nutXoa.textContent = "Xoá";
-
-    // Bấm vào dòng công việc hoặc ô vuông để bật/tắt trạng thái hoàn thành
-    li.addEventListener("click", function () {
-      doiTrangThai(viec.id);
-    });
-
-    // Bấm nút Xoá để xóa công việc khỏi danh sách
-    nutXoa.addEventListener("click", function (event) {
-      event.stopPropagation();
-      xoaViec(viec.id);
-    });
-
-    li.appendChild(oKiem);
-    li.appendChild(tenViec);
-    li.appendChild(nutXoa);
-    danhSachEl.appendChild(li);
+    li.append(oKiem, tenViec, nutXoa);
+    fragment.appendChild(li);
   });
 
+  danhSachViecEl.appendChild(fragment);
   capNhatThongKe();
 }
 
-// Thêm công việc mới
-function themViec(ten) {
-  const noiDung = ten.trim();
-  if (!noiDung) return;
+function themCongViec(tenMoi) {
+  const tenDaCat = tenMoi.trim();
+  if (!tenDaCat) {
+    return;
+  }
 
-  danhSachViec.push({
-    id: idTiepTheo++,
-    ten: noiDung,
+  danhSachCongViec.push({
+    id: maTiepTheo,
+    ten: tenDaCat,
     done: false
   });
+  maTiepTheo += 1;
 
-  hienThiDanhSach();
+  ketXuatDanhSach();
 }
 
-// Bật/tắt trạng thái hoàn thành (done)
-function doiTrangThai(id) {
-  danhSachViec = danhSachViec.map(function (viec) {
-    if (viec.id === id) {
-      return { id: viec.id, ten: viec.ten, done: !viec.done };
-    }
-    return viec;
-  });
-  hienThiDanhSach();
+function doiTrangThaiCongViec(id) {
+  danhSachCongViec = danhSachCongViec.map((viec) =>
+    viec.id === id ? { ...viec, done: !viec.done } : viec
+  );
+  ketXuatDanhSach();
 }
 
-// Xóa công việc khỏi mảng
-function xoaViec(id) {
-  danhSachViec = danhSachViec.filter(function (viec) {
-    return viec.id !== id;
-  });
-  hienThiDanhSach();
+function xoaCongViec(id) {
+  danhSachCongViec = danhSachCongViec.filter((viec) => viec.id !== id);
+  ketXuatDanhSach();
 }
 
-// Tự động đếm số việc chưa hoàn thành
-function capNhatThongKe() {
-  const soChuaXong = danhSachViec.filter(function (viec) {
-    return !viec.done;
-  }).length;
-  chanTrangEl.textContent = "Còn " + soChuaXong + " việc chưa hoàn thành";
-}
-
-// Lắng nghe sự kiện submit (hỗ trợ cả bấm nút Thêm và phím Enter)
-formViec.addEventListener("submit", function (event) {
+formThemViec.addEventListener("submit", (event) => {
   event.preventDefault();
-  themViec(oNhap.value);
-  oNhap.value = "";
-  oNhap.focus();
+  themCongViec(oNhapViec.value);
+  oNhapViec.value = "";
+  oNhapViec.focus();
 });
 
-// Khởi chạy lần đầu khi mở trang
-hienThiDanhSach();
+danhSachViecEl.addEventListener("click", (event) => {
+  const li = event.target.closest("li");
+  if (!li) {
+    return;
+  }
+
+  const id = Number(li.dataset.id);
+
+  if (event.target.closest(".nut-xoa")) {
+    xoaCongViec(id);
+    return;
+  }
+
+  doiTrangThaiCongViec(id);
+});
+
+danhSachViecEl.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") {
+    return;
+  }
+
+  const oKiem = event.target.closest(".o-kiem");
+  if (!oKiem) {
+    return;
+  }
+
+  event.preventDefault();
+  const li = oKiem.closest("li");
+  if (li) {
+    doiTrangThaiCongViec(Number(li.dataset.id));
+  }
+});
+
+ketXuatDanhSach();
