@@ -1,20 +1,22 @@
 :root {
   --color-primary: #6d28d9;
   --color-primary-hover: #5b21b6;
-  --color-page-bg: #f1f5f9;
+  --color-page-bg: #eef2f6;
   --color-card-bg: #ffffff;
+  --color-list-bg: #f8fafc;
   --color-border: #e5e7eb;
-  --color-dashed: #ede9fe;
+  --color-input-border: #d1d5db;
+  --color-dashed: #e5e7eb;
   --color-checkbox-border: #c4b5fd;
-  --color-text-main: #1f2937;
+  --color-text-main: #111827;
   --color-text-done: #9ca3af;
   --color-text-muted: #6b7280;
   --color-delete-bg: #fde2e2;
   --color-delete-text: #b91c1c;
-  --shadow-app: 0 14px 34px rgba(0, 0, 0, 0.1);
+  --shadow-app: 0 12px 30px rgba(15, 23, 42, 0.08);
   --radius-app: 12px;
   --radius-control: 8px;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
 *,
@@ -60,29 +62,30 @@ main {
   box-shadow: var(--shadow-app);
 }
 
-header {
+.ung-dung header {
   background-color: var(--color-primary);
   color: #ffffff;
-  padding: 18px 24px;
+  padding: 20px 24px;
 }
 
-header h1 {
+.ung-dung header h1 {
   font-size: 21px;
   font-weight: 700;
   line-height: 1.3;
 }
 
-header p {
-  margin-top: 4px;
-  font-size: 13px;
+.ung-dung header p {
+  margin-top: 5px;
+  font-size: 13.5px;
   line-height: 1.45;
-  opacity: 0.92;
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .thanh-nhap {
   display: flex;
   gap: 10px;
   padding: 18px 24px;
+  background-color: var(--color-card-bg);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -94,9 +97,13 @@ header p {
   font-size: 14px;
   color: var(--color-text-main);
   background-color: var(--color-card-bg);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-input-border);
   border-radius: var(--radius-control);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.thanh-nhap input::placeholder {
+  color: var(--color-text-done);
 }
 
 .thanh-nhap input:focus-visible {
@@ -113,7 +120,7 @@ header p {
   color: #ffffff;
   font-family: var(--font-sans);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
@@ -129,14 +136,15 @@ header p {
 
 .danh-sach-viec {
   list-style: none;
-  padding: 4px 24px;
+  padding: 4px 24px 0;
+  background-color: var(--color-list-bg);
 }
 
 .danh-sach-viec li {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 4px;
+  padding: 15px 4px;
   border-bottom: 1px dashed var(--color-dashed);
   cursor: pointer;
   transition: background-color 0.15s ease;
@@ -150,7 +158,7 @@ header p {
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  border-radius: 5px;
+  border-radius: 6px;
   border: 2px solid var(--color-checkbox-border);
   background-color: var(--color-card-bg);
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -188,7 +196,7 @@ li.done .ten-viec {
   padding: 5px 12px;
   font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: filter 0.15s ease;
 }
@@ -206,13 +214,16 @@ li.done .ten-viec {
   padding: 16px 24px 20px;
   font-size: 13.5px;
   color: var(--color-text-muted);
+  background-color: var(--color-list-bg);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --color-page-bg: #0f172a;
     --color-card-bg: #1e293b;
+    --color-list-bg: #182234;
     --color-border: #334155;
+    --color-input-border: #475569;
     --color-dashed: #334155;
     --color-checkbox-border: #7c3aed;
     --color-text-main: #f1f5f9;
@@ -229,11 +240,11 @@ li.done .ten-viec {
     padding: 12px 10px;
   }
 
-  header {
+  .ung-dung header {
     padding: 16px 18px;
   }
 
-  header h1 {
+  .ung-dung header h1 {
     font-size: 19px;
   }
 
@@ -242,7 +253,7 @@ li.done .ten-viec {
   }
 
   .danh-sach-viec {
-    padding: 4px 18px;
+    padding: 4px 18px 0;
   }
 
   .chan-trang {
