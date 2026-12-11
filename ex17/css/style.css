@@ -1,17 +1,40 @@
-* {
+:root {
+  --color-page-bg: #fff7ed;
+  --color-card-bg: #ffffff;
+  --color-card-border: #fed7aa;
+  --color-primary: #c2410c;
+  --color-primary-hover: #9a3412;
+  --color-text-main: #1f2937;
+  --color-text-label: #374151;
+  --color-text-muted: #6b7280;
+  --color-input-border: #d1d5db;
+  --color-error: #dc2626;
+  --color-error-bg: #fef2f2;
+  --color-success: #16a34a;
+  --color-success-bg: #f0fdf4;
+  --shadow-form: 0 12px 30px rgba(194, 65, 12, 0.08);
+  --radius-form: 12px;
+  --radius-control: 8px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  padding: 32px 16px;
   min-height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  background-color: #fff7ed;
-  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-  color: #1f2937;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: var(--font-sans);
+  color: var(--color-text-main);
+  background-color: var(--color-page-bg);
 }
 
 main {
@@ -20,138 +43,179 @@ main {
   justify-content: center;
 }
 
-/* Khung biểu mẫu */
 .the-dk {
-  width: 560px;
-  max-width: 100%;
-  background-color: #FFFFFF;
-  border: 1px solid #fed7aa;
-  border-radius: 12px;
-  padding: 28px 30px 30px;
-  box-shadow: 0 12px 30px rgba(194, 65, 12, 0.08);
+  width: 100%;
+  max-width: 560px;
+  padding: 28px 32px;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-form);
+  box-shadow: var(--shadow-form);
 }
 
-.dau-form {
+.dau-bieu-mau {
   margin-bottom: 20px;
 }
 
-.dau-form h1 {
-  margin: 0 0 6px;
-  font-size: 24px;
+.dau-bieu-mau h1 {
+  font-size: 22px;
   font-weight: 700;
-  color: #c2410c;
+  line-height: 1.3;
+  color: var(--color-primary);
 }
 
-.dau-form .mo-ta {
-  margin: 0;
-  font-size: 14px;
-  color: #6b7280;
+.dau-bieu-mau p {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
 }
 
-/* Nhóm từng trường nhập */
-.truong {
-  margin-bottom: 16px;
+.nhom-truong {
+  margin-bottom: 14px;
 }
 
-.truong label {
+.nhom-truong label {
   display: block;
   margin-bottom: 6px;
   font-size: 14px;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text-label);
 }
 
-.truong input {
+.nhom-truong input {
   width: 100%;
-  padding: 11px 14px;
-  font-size: 15px;
-  font-family: inherit;
-  color: #111827;
-  background-color: #ffffff;
-  border: 2px solid #e5e7eb;
-  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  color: var(--color-text-main);
+  background-color: var(--color-card-bg);
+  border: 1.5px solid var(--color-input-border);
+  border-radius: var(--radius-control);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nhom-truong input:focus-visible {
   outline: none;
-  transition: border-color 0.2s, background-color 0.2s;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.16);
 }
 
-.truong input:focus {
-  border-color: #c2410c;
+.nhom-truong input.loi {
+  border: 2px solid var(--color-error);
+  background-color: var(--color-error-bg);
 }
 
-/* Trạng thái lỗi */
-input.loi,
-input.loi:focus {
-  border: 2px solid #dc2626;
-  background-color: #fef2f2;
+.nhom-truong input.loi:focus-visible {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
 }
 
-/* Trạng thái hợp lệ */
-input.ok,
-input.ok:focus {
-  border: 2px solid #16a34a;
-  background-color: #ffffff;
+.nhom-truong input.ok {
+  border: 2px solid var(--color-success);
+  background-color: var(--color-card-bg);
 }
 
-/* Dòng thông báo dưới mỗi ô */
+.nhom-truong input.ok:focus-visible {
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+}
+
 .tb {
-  min-height: 20px;
-  margin-top: 6px;
+  min-height: 19px;
+  margin-top: 5px;
   font-size: 13px;
   font-weight: 500;
+  line-height: 1.35;
 }
 
 .tb.loi {
-  color: #dc2626;
+  color: var(--color-error);
 }
 
 .tb.ok {
-  color: #16a34a;
+  color: var(--color-success);
 }
 
-/* Nút Đăng ký */
-.the-dk button[type="submit"] {
+.nut-dk {
   width: 100%;
-  margin-top: 6px;
+  margin-top: 8px;
   padding: 12px 16px;
-  background-color: #c2410c;
-  color: #FFFFFF;
   border: none;
-  border-radius: 8px;
-  font-size: 15.5px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 15px;
   font-weight: 600;
-  font-family: inherit;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
-.the-dk button[type="submit"]:hover {
-  background-color: #9a3412;
+.nut-dk:hover {
+  background-color: var(--color-primary-hover);
 }
 
-/* Thông báo đăng ký thành công */
-.tb-chung {
-  display: none;
+.nut-dk:active {
+  transform: scale(0.99);
+}
+
+.nut-dk:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.thong-bao-chung {
   margin-top: 14px;
-  padding: 12px 14px;
-  border-radius: 8px;
-  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  font-size: 13.5px;
   font-weight: 600;
   text-align: center;
-  background-color: #f0fdf4;
-  border: 1px solid #86efac;
-  color: #16a34a;
+  display: none;
 }
 
-.tb-chung.hien {
+.thong-bao-chung.hien {
   display: block;
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+  border: 1px solid rgba(22, 163, 74, 0.35);
 }
 
-/* Responsive cho màn hình nhỏ */
-@media (max-width: 480px) {
-  .the-dk {
-    padding: 22px 18px 24px;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page-bg: #1c1917;
+    --color-card-bg: #292524;
+    --color-card-border: #7c2d12;
+    --color-text-main: #f5f5f4;
+    --color-text-label: #e7e5e4;
+    --color-text-muted: #a8a29e;
+    --color-input-border: #57534e;
+    --color-error-bg: rgba(220, 38, 38, 0.16);
+    --color-success-bg: rgba(22, 163, 74, 0.16);
+    --shadow-form: 0 14px 34px rgba(0, 0, 0, 0.45);
   }
-  .dau-form h1 {
-    font-size: 21px;
+}
+
+@media (max-width: 540px) {
+  body {
+    padding: 14px 10px;
+  }
+
+  .the-dk {
+    padding: 22px 18px;
+  }
+
+  .dau-bieu-mau h1 {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nhom-truong input,
+  .nut-dk {
+    transition: none;
+  }
+
+  .nut-dk:active {
+    transform: none;
   }
 }
