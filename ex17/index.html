@@ -3,43 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đăng ký tài khoản</title>
+  <title>Bài 17 - Kiểm tra dữ liệu biểu mẫu bằng JavaScript</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main>
-    <form class="the-dk" id="form-dk" novalidate>
-      <header class="dau-form">
+    <form class="the-dk" id="form-dang-ky" novalidate aria-label="Biểu mẫu đăng ký tài khoản">
+      <header class="dau-bieu-mau">
         <h1>Đăng ký tài khoản</h1>
-        <p class="mo-ta">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+        <p>Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
       </header>
 
-      <div class="truong">
+      <div class="nhom-truong">
         <label for="ho-ten">Họ và tên</label>
-        <input type="text" id="ho-ten" name="hoTen" class="ok" value="Nguyễn Văn An" autocomplete="name">
-        <div class="tb ok" id="tb-ho-ten" aria-live="polite">✓ Hợp lệ</div>
+        <input
+          type="text"
+          id="ho-ten"
+          name="hoTen"
+          placeholder="Nhập họ và tên (ví dụ: Nguyễn Văn An)"
+          autocomplete="name"
+          aria-describedby="tb-ho-ten"
+        >
+        <div class="tb" id="tb-ho-ten" aria-live="polite"></div>
       </div>
 
-      <div class="truong">
+      <div class="nhom-truong">
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" class="loi" value="an.nv@" autocomplete="email">
-        <div class="tb loi" id="tb-email" aria-live="polite">✗ Email không hợp lệ (thiếu tên miền)</div>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Nhập địa chỉ email (ví dụ: an.nv@tlu.edu.vn)"
+          autocomplete="email"
+          aria-describedby="tb-email"
+        >
+        <div class="tb" id="tb-email" aria-live="polite"></div>
       </div>
 
-      <div class="truong">
+      <div class="nhom-truong">
         <label for="mat-khau">Mật khẩu</label>
-        <input type="password" id="mat-khau" name="matKhau" class="loi" value="123" autocomplete="new-password">
-        <div class="tb loi" id="tb-mat-khau" aria-live="polite">✗ Mật khẩu phải có ít nhất 6 ký tự</div>
+        <input
+          type="password"
+          id="mat-khau"
+          name="matKhau"
+          placeholder="Tối thiểu 6 ký tự"
+          autocomplete="new-password"
+          aria-describedby="tb-mat-khau"
+        >
+        <div class="tb" id="tb-mat-khau" aria-live="polite"></div>
       </div>
 
-      <div class="truong">
-        <label for="xac-nhan">Xác nhận mật khẩu</label>
-        <input type="password" id="xac-nhan" name="xacNhan" class="ok" value="123456" autocomplete="new-password">
-        <div class="tb ok" id="tb-xac-nhan" aria-live="polite">✓ Hợp lệ</div>
+      <div class="nhom-truong">
+        <label for="xac-nhan-mat-khau">Xác nhận mật khẩu</label>
+        <input
+          type="password"
+          id="xac-nhan-mat-khau"
+          name="xacNhanMatKhau"
+          placeholder="Nhập lại mật khẩu ở trên"
+          autocomplete="new-password"
+          aria-describedby="tb-xac-nhan-mat-khau"
+        >
+        <div class="tb" id="tb-xac-nhan-mat-khau" aria-live="polite"></div>
       </div>
 
-      <button type="submit">Đăng ký</button>
-      <div class="tb-chung" id="tb-chung" aria-live="polite"></div>
+      <button type="submit" class="nut-dk">Đăng ký</button>
+
+      <div class="thong-bao-chung" id="thong-bao-chung" role="status" aria-live="polite"></div>
     </form>
   </main>
 
