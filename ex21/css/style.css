@@ -1,16 +1,28 @@
-* {
+:root {
+  --color-red-primary: #C62828;
+  --color-red-dark: #8E0000;
+  --color-accent-yellow: #ffe082;
+  --color-text-main: #222222;
+  --color-text-strong: #111827;
+  --color-border: #e2e8f0;
+  --color-qc-bg: #fafafa;
+  --font-sans: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-  color: #222222;
+  font-family: var(--font-sans);
+  color: var(--color-text-main);
   background-color: #f4f6f9;
   line-height: 1.6;
 }
 
-/* Bố cục cổng thông tin 4 vùng với CSS Grid Areas */
 .cong-thong-tin {
   min-height: 100vh;
   display: grid;
@@ -22,12 +34,11 @@ body {
   background-color: #ffffff;
 }
 
-/* 1. Vùng Banner trên cùng */
 .banner {
   grid-area: banner;
-  background-color: #C62828;
+  background-color: var(--color-red-primary);
   background-image:
-    linear-gradient(90deg, rgba(198, 40, 40, 0.88), rgba(142, 0, 0, 0.78)),
+    linear-gradient(90deg, rgba(198, 40, 40, 0.92), rgba(142, 0, 0, 0.86)),
     url("../images/Nen_banner.jpg");
   background-size: cover;
   background-position: center;
@@ -53,12 +64,12 @@ body {
   font-size: 22px;
   font-weight: 700;
   letter-spacing: 0.2px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
-/* 2. Vùng Menu dọc bên trái (rộng 200px) */
 .menu {
   grid-area: menu;
-  background: linear-gradient(180deg, #C62828 0%, #8E0000 100%);
+  background: linear-gradient(180deg, var(--color-red-primary) 0%, var(--color-red-dark) 100%);
   padding: 12px 0;
 }
 
@@ -79,32 +90,39 @@ body {
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
-  transition: background-color 0.2s ease, padding-left 0.2s ease;
+  border-left: 4px solid transparent;
+  transition: background-color 0.2s ease, padding-left 0.2s ease, border-color 0.2s ease;
 }
 
 .menu a:hover,
-.menu a:focus {
+.menu a:focus-visible {
   background-color: rgba(255, 255, 255, 0.16);
   padding-left: 20px;
+  outline: none;
 }
 
-/* 3. Vùng Nội dung chính ở giữa */
+.cong-thong-tin:has(#muc-js:target) .menu a[href="#muc-js"],
+.cong-thong-tin:has(#muc-doi-tuong:target) .menu a[href="#muc-doi-tuong"],
+.cong-thong-tin:has(#muc-css:target) .menu a[href="#muc-css"],
+.cong-thong-tin:has(#muc-html:target) .menu a[href="#muc-html"],
+.cong-thong-tin:not(:has(.noi-dung-muc:target)) .menu a[href="#muc-html"] {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-left-color: var(--color-accent-yellow);
+  font-weight: 700;
+}
+
 .main {
   grid-area: main;
   padding: 22px 26px;
   background-color: #ffffff;
-  background-image: url("../images/Nen6.GIF");
-  background-repeat: repeat;
 }
 
 .noi-dung-muc {
   display: none;
+  animation: hienMuc 0.25s ease;
 }
 
-.noi-dung-muc.mac-dinh {
-  display: block;
-}
-
+.noi-dung-muc.mac-dinh,
 .noi-dung-muc:target {
   display: block;
 }
@@ -115,15 +133,26 @@ body {
   display: none;
 }
 
+@keyframes hienMuc {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .main h2 {
   margin: 0 0 14px;
-  color: #C62828;
+  color: var(--color-red-primary);
   font-size: 20px;
   font-weight: 700;
 }
 
 .thanh-chu-de {
-  background-color: #ffe082;
+  background-color: var(--color-accent-yellow);
   color: #333333;
   padding: 10px 16px;
   border-radius: 6px;
@@ -137,7 +166,7 @@ body {
 
 .hop-de-bai {
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 20px 22px 28px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -156,14 +185,13 @@ body {
 .noi-dung-giua p {
   margin: 4px 0;
   font-size: 15px;
-  color: #111827;
+  color: var(--color-text-strong);
 }
 
-/* 4. Vùng Quảng cáo bên phải */
 .qc {
   grid-area: qc;
   padding: 18px 14px;
-  background-color: #fafafa;
+  background-color: var(--color-qc-bg);
   border-left: 1px solid #eceff1;
   display: flex;
   flex-direction: column;
@@ -178,11 +206,12 @@ body {
   overflow: hidden;
   border: 1px solid #e5e7eb;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .the-qc:hover {
   transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 }
 
 .the-qc img {
@@ -191,7 +220,6 @@ body {
   height: auto;
 }
 
-/* Responsive: gộp về 1 cột trên thiết bị di động */
 @media (max-width: 768px) {
   .cong-thong-tin {
     grid-template-columns: 1fr;
