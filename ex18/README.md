@@ -1,7 +1,7 @@
-# Bài 18: Bài viết "Bông điên điển" & Danh sách ẩm thực 2 cột
+# Bài 18: Bài viết “Bông điên điển” & Danh sách ẩm thực 2 cột
 
 ## 1. Giới thiệu
-Trang bài viết ẩm thực "Bông điên điển – Món ngon mùa nước nổi" sử dụng CSS Grid bố cục 2 cột tỷ lệ `2fr 1fr`, hiệu ứng chữ cái đầu rơi (Drop Cap) cho đoạn văn đầu tiên và hộp chuyên đề `<aside>` chia danh sách 7 đặc sản miền Nam thành 2 cột.
+Trang bài viết ẩm thực trình bày chuyên đề “Bông điên điển – Món ngon mùa nước nổi” với bố cục 2 cột bất đối xứng (`2fr 1fr`), chữ cái đầu rơi (Drop Cap) cho đoạn văn đầu tiên và hộp phụ `<aside>` liệt kê 7 đặc sản miền Nam chia thành 2 cột.
 
 ## 2. Cấu trúc thư mục
 ```text
@@ -19,8 +19,12 @@ ex18/
 2. Mở tệp `ex18/index.html` trực tiếp trên trình duyệt hoặc bấm chuột phải chọn **Open with Live Server**.
 
 ## 4. Công nghệ & Thông số kỹ thuật
-- **HTML5 ngữ nghĩa:** Sử dụng `<main>`, `<article>`, `<header>`, `<h1>` chứa `<span>` cho tiêu đề 2 dòng, `<figure>` hiển thị ảnh `images/Diendien.jpg` và `<aside>` chứa danh sách `<ul>` gồm 7 đặc sản miền Nam.
-- **CSS3:** Tiêu đề màu `#E65100` cỡ `30px` kết hợp `h1 span`, khung bài báo `.cot-bai` dùng `grid-template-columns: 2fr 1fr`, chữ cái đầu rơi `.cot-bai p:first-of-type::first-letter` cỡ `3rem`, hộp `<aside>` viền `2px solid #2E7D32`, nền `#f4fbf4` chia danh sách 2 cột bằng `columns: 2`.
+- **HTML5 ngữ nghĩa:** Sử dụng `<main>`, `<article>`, `<header>`, `<h1>` lồng `<span>` phụ đề, `<div class="cot-bai">`, `<figure>` và `<aside>`.
+- **CSS3:**
+  - Tiêu đề chính `h1` cỡ `30px` màu `#E65100`, phần phụ đề `h1 span` hiển thị dạng khối (`display: block`) cỡ `0.6em`, `font-weight: 400`.
+  - Khung bài báo `.cot-bai` dùng CSS Grid `grid-template-columns: 2fr 1fr; gap: 24px;`, ảnh bên phải bo góc `8px`.
+  - Chữ cái đầu rơi `.cot-bai p:first-of-type::first-letter` phóng to `3rem`, màu `#E65100`, chỉ áp dụng cho đoạn văn đầu tiên nhờ `:first-of-type`.
+  - Hộp `<aside>` có viền `2px solid #2E7D32`, nền `#f4fbf4`, tiêu đề xanh in nghiêng và danh sách `<ul>` chia 2 cột bằng `columns: 2`.
 
 ## 5. Thông tin sinh viên
 - **Họ và tên:** Từ Thị Trà My
