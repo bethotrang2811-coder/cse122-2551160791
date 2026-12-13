@@ -1,9 +1,12 @@
 :root {
+  --color-page-bg: #ffffff;
   --color-card-bg: #faf6f0;
   --color-accent: #E65100;
   --color-text-main: #1a1a1a;
   --color-aside-bg: #f4fbf4;
   --color-aside-border: #2E7D32;
+  --shadow-img: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-img-hover: 0 8px 20px rgba(0, 0, 0, 0.16);
   --font-serif: "Noto Serif", "Times New Roman", Times, serif;
 }
 
@@ -20,7 +23,7 @@ body {
   padding: 24px 16px;
   font-family: var(--font-serif);
   color: var(--color-text-main);
-  background-color: #ffffff;
+  background-color: var(--color-page-bg);
 }
 
 .khung-trang {
@@ -56,8 +59,9 @@ body {
 
 .cot-bai p {
   font-size: 14.5px;
-  line-height: 1.58;
+  line-height: 1.62;
   color: var(--color-text-main);
+  text-align: justify;
 }
 
 .cot-bai p + p {
@@ -80,6 +84,13 @@ body {
   height: auto;
   border-radius: 8px;
   object-fit: cover;
+  box-shadow: var(--shadow-img);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.khung-anh img:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-img-hover);
 }
 
 .huong-vi {
@@ -101,7 +112,7 @@ body {
 .huong-vi ul {
   columns: 2;
   column-gap: 32px;
-  padding-left: 20px;
+  padding-left: 24px;
   list-style-type: disc;
   list-style-image: url("../images/icon_list_c.gif");
 }
@@ -109,6 +120,7 @@ body {
 .huong-vi li {
   font-size: 13.5px;
   line-height: 1.68;
+  padding-left: 4px;
   color: var(--color-text-main);
   break-inside: avoid;
 }
@@ -129,5 +141,29 @@ body {
 
   .huong-vi ul {
     columns: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .tieu-de-bai h1 {
+    font-size: 25px;
+  }
+
+  .cot-bai p {
+    text-align: left;
+  }
+
+  .huong-vi {
+    padding: 12px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .khung-anh img {
+    transition: none;
+  }
+
+  .khung-anh img:hover {
+    transform: none;
   }
 }
